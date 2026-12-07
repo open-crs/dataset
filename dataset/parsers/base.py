@@ -54,7 +54,16 @@ class BaseParser(abc.ABC):
             additonal_compile_flags if additonal_compile_flags else []
         )
 
-        return Configuration.Toolchain.adapt_compile_flags(merged) 
+        return Configuration.Toolchain.adapt_compile_flags(merged)
+    
+    def _merge_link_flags(
+        self, additional_link_flags: typing.List[str] = None
+    ) -> typing.List[str]:
+        merged = self.link_flags + (
+            additional_link_flags if additional_link_flags else []
+        )
+
+        return Configuration.Toolchain.adapt_link_flags(merged)
     
     @abc.abstractmethod
     def preprocess(self) -> None:

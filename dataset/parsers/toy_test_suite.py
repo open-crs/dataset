@@ -104,10 +104,7 @@ class ToyTestSuiteParser(BaseParser):
         compile_flags = " ".join(
             self._merge_compile_flags(additonal_compile_flags)
         )
-        link_flags = self.link_flags + (
-            additional_link_flags if additional_link_flags else []
-        )
-        link_flags = " ".join(link_flags)
+        link_flags = " ".join(self._merge_link_flags(additional_link_flags))
         gcc_command = GCC_BUILD_COMMAND.format(
             compile_flags=compile_flags,
             source_file=sources,
